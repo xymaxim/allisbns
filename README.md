@@ -4,7 +4,7 @@
 [![Tests](https://github.com/xymaxim/allisbns/actions/workflows/ci.yml/badge.svg)](https://github.com/xymaxim/allisbns/actions/workflows/ci.yml)
 
 allisbns is a Python package to work with the packed ISBN codes from [Anna's
-Archive](https://annas-archive.org/). It helps you to examine, manipulate, and
+Archive](https://annas-archive.gl/). It helps you to examine, manipulate, and
 plot such data that represent the largest fully open list of all known ISBNs.
 
 *(This project is not affiliated with Anna's Archive.)*
@@ -17,22 +17,22 @@ plot such data that represent the largest fully open list of all known ISBNs.
 
 Anna's Archive, besides books and datasets, provides a large amount of metadata
 from different sources (including
-[WorldCat](https://annas-archive.org/blog/worldcat-scrape.html), Google Books,
+[WorldCat](https://web.archive.org/web/20261118001648/https://annas-archive.gl/blog/worldcat-scrape.html), Google Books,
 the [Chinese
-collections](https://annas-archive.org/blog/finished-chinese-release.html), and
+collections](https://web.archive.org/web/20261119083731/https://annas-archive.gl/blog/finished-chinese-release.html), and
 many others). Such an extensive collection presumably
-[represents](https://annas-archive.org/blog/all-isbns.html) the largest openly
+[represents](https://web.archive.org/web/20261215225923/https://annas-archive.gl/blog/all-isbns.html) the largest openly
 available metadata about all known ISBNs ever published (see the figure below).
 
 The derived metadata, periodically published by Anna and the team, includes the
 packed ISBN codes, a very [compact
-representation](https://annas-archive.org/blog/all-isbns.html#:~:text=a%20compact%20data%20format)
+representation](https://web.archive.org/web/20261215225923/https://annas-archive.gl/blog/all-isbns.html#:~:text=a%20compact%20data%20format)
 of all ISBNs with distinction of original data sources: it can tell you what
 ISBNs are available in a dataset.
 
 After the [visualization
-contest](https://annas-archive.org/blog/all-isbns-winners.html), the beautiful
-interactive [viewer](https://annas-archive.org/isbn-visualization) exists to
+contest](https://web.archive.org/web/20261123154125/https://annas-archive.gl/blog/all-isbns-winners.html), the beautiful
+interactive [viewer](https://web.archive.org/web/20261112104443/https://annas-archive.gl/isbn-visualization) exists to
 explore all ISBNs. However, sometimes you need more imperative control over the
 available data: check many ISBNs at once, analyze selected regions, compare
 different dumps, plot custom images, etc.
@@ -64,7 +64,7 @@ To include optional plotting support, install it as:
 The package works with datasets provided as bencoded files named as
 `aa_isbn13_codes_*.benc.zst`. Such files are located in the `codes_benc`
 directory within the
-[aa_derived_mirror_metadata](https://annas-archive.org/torrents/aa_derived_mirror_metadata)
+[aa_derived_mirror_metadata](https://web.archive.org/web/20261127025708/https://annas-archive.gl/torrents/aa_derived_mirror_metadata)
 torrents. One file contains ISBN codes for all datasets (collections). See
 [here](https://allisbns.readthedocs.io/en/latest/overview.html#codes) for more
 info about codes.
