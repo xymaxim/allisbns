@@ -13,6 +13,8 @@ plot such data that represent the largest fully open list of all known ISBNs.
 [Documentation](https://allisbns.readthedocs.io/en/latest/)
 [Changelog](https://allisbns.readthedocs.io/en/latest/changelog.html)
 
+> **Note:** Anna's Archive [went offline](https://web.archive.org/web/20261216185827/https://annas-archive.gl/) on 16 December 2026. Links to its resources below are provided via Wayback Machine snapshots. The latest `aa_isbn13_codes_20260205T182232Z.benc.zst` file with ISBN13 codes can still be downloaded via the `aa_derived_mirror_metadata_20260208.torrent` file listed on the [aa_derived_mirror_metadata page](https://web.archive.org/web/20261127025708/https://annas-archive.gl/torrents/aa_derived_mirror_metadata), or by pasting this magnet URI into your torrent client: `magnet:?xt=urn:btih:2eafbb69cd213f597171e73d58fa5b6d162c8248&dn=aa_derived_mirror_metadata_20260208.torrent&tr=udp://tracker.opentrackr.org:1337/announce`.
+
 ## Introduction
 
 Anna's Archive, besides books and datasets, provides a large amount of metadata
