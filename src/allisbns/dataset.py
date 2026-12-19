@@ -269,16 +269,16 @@ class CodeDataset:
             return self.__class__([0, new_total_length], offset=new_start_isbn)
 
         result_parts = []
-        cropping_codes = self.codes.copy()
-
         index_shift = 0
+        start_trim = 0
 
         # Handle start
         if new_start_isbn < self.offset:
             gap_length = self.offset - new_start_isbn
+            slice_start = 0
             if self.codes[0] == 0:
                 gap_length += self.codes[1]
-                cropping_codes = cropping_codes[2:]
+                slice_start = 2
                 index_shift = 2
             result_parts.append([0, gap_length])
             start_index = -1
@@ -286,13 +286,15 @@ class CodeDataset:
             is_streak, start_index, position = self.query_isbn(new_start_isbn)
             if not is_streak:
                 result_parts.append([0])
-            cropping_codes = self.codes[start_index:].copy()
-            cropping_codes[0] -= position
+            slice_start = start_index
+            start_trim = position
             index_shift = start_index
 
         # Handle end
         if new_end_isbn > self.bounds.end:
             gap_length = new_end_isbn - self.bounds.end
+            cropping_codes = self.codes[slice_start:].copy()
+            cropping_codes[0] -= start_trim
             if self._ends_with_gap():
                 cropping_codes[-1] += gap_length
                 result_parts.append(cropping_codes)
@@ -302,10 +304,12 @@ class CodeDataset:
         else:
             is_streak, end_index, position = self.query_isbn(new_end_isbn)
             relative_end_index = end_index - index_shift + 1
-            cropping_codes = cropping_codes[:relative_end_index]
             if start_index == end_index:
                 result_parts.append([new_total_length])
             else:
+                slice_end = slice_start + relative_end_index
+                cropping_codes = self.codes[slice_start:slice_end].copy()
+                cropping_codes[0] -= start_trim
                 cropping_codes[-1] = position + 1
                 result_parts.append(cropping_codes)
 
