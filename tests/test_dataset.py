@@ -154,71 +154,161 @@ def test_check_isbns_offsetted(codes_from_streak, isbns, expected):
 
 
 @pytest.mark.parametrize(
-    "start, end, expected",
+    "codes, offset, start, end, expected_codes",
     [
-        # From a streak to a streak
-        (978_000_000_003, 978_000_000_006, ([2, 1, 1], 978_000_000_003)),
-        # From a streak to a gap
-        (978_000_000_003, 978_000_000_008, ([2, 1, 2, 1], 978_000_000_003)),
-        # From a gap to a streak
-        (978_000_000_005, 978_000_000_006, ([0, 1, 1], 978_000_000_005)),
-        # From a gap to a gap
-        (978_000_000_005, 978_000_000_008, ([0, 1, 2, 1], 978_000_000_005)),
-        # Inside one streak segment
-        (978_000_000_006, 978_000_000_007, ([2], 978_000_000_006)),
-        # Single streak element
-        (978_000_000_006, 978_000_000_006, ([1], 978_000_000_006)),
-        # Inside a single gap element
-        (978_000_000_008, 978_000_000_009, ([0, 2], 978_000_000_008)),
-        # Single gap element
-        (978_000_000_008, 978_000_000_008, ([0, 1], 978_000_000_008)),
-        # Entire dataset
-        (978_000_000_000, 978_000_000_010, ([5, 1, 2, 3], 978_000_000_000)),
-        # Start and end are both outside
-        (
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_003,
+            978_000_000_006,
+            [2, 1, 1],
+            id="streak-to-streak",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_003,
+            978_000_000_008,
+            [2, 1, 2, 1],
+            id="streak-to-gap",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_005,
+            978_000_000_006,
+            [0, 1, 1],
+            id="gap-to-streak",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_005,
+            978_000_000_008,
+            [0, 1, 2, 1],
+            id="gap-to-gap",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_006,
+            978_000_000_007,
+            [2],
+            id="inside-streak",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_006,
+            978_000_000_006,
+            [1],
+            id="single-streak",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_008,
+            978_000_000_009,
+            [0, 2],
+            id="inside-gap",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_008,
+            978_000_000_008,
+            [0, 1],
+            id="single-gap",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_000,
+            978_000_000_010,
+            [5, 1, 2, 3],
+            id="entire-dataset",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
             978_000_000_000 - 10,
             978_000_000_020,
-            ([0, 10, 5, 1, 2, 13], 978_000_000_000 - 10),
+            [0, 10, 5, 1, 2, 13],
+            id="both-outside",
         ),
-        # Start is outside
-        (978_000_000_000 - 10, 978_000_000_003, ([0, 10, 4], 978_000_000_000 - 10)),
-        # End is outside
-        (978_000_000_003, 978_000_000_010 + 1, ([2, 1, 2, 4], 978_000_000_003)),
-        # Start and end are both to the left of bounds
-        (978_000_000_000 - 10, 978_000_000_000 - 5, ([0, 6], 978_000_000_000 - 10)),
-        # Start and end are both to the right of bounds
-        (978_000_000_010 + 1, 978_000_000_010 + 6, ([0, 6], 978_000_000_010 + 1)),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_000 - 10,
+            978_000_000_003,
+            [0, 10, 4],
+            id="start-outside",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_003,
+            978_000_000_010 + 1,
+            [2, 1, 2, 4],
+            id="end-outside",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_000 - 10,
+            978_000_000_000 - 5,
+            [0, 6],
+            id="both-left-outside",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_010 + 1,
+            978_000_000_010 + 6,
+            [0, 6],
+            id="both-right-outside",
+        ),
+        pytest.param(
+            [0, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_000,
+            978_000_000_000,
+            [0, 1],
+            id="initial-gap-first-isbn",
+        ),
+        pytest.param(
+            [0, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_001,
+            978_000_000_002,
+            [2],
+            id="inside-streak-from-gap-dataset",
+        ),
+        pytest.param(
+            [5, 1, 2, 3],
+            978_000_000_000,
+            978_000_000_000 - 2,
+            978_000_000_000,
+            [0, 2, 1],
+            id="new-end-at-old-start",
+        ),
+        pytest.param(
+            [3, 2, 1],
+            978_000_000_000,
+            978_000_000_005,
+            978_000_000_007,
+            [1, 2],
+            id="new-start-at-old-end",
+        ),
     ],
 )
-def test_reframe_when_from_streak(codes_from_streak, start, end, expected):
-    expected_codes, expected_offset = expected
-
-    initial = CodeDataset(codes_from_streak)
+def test_reframe(codes, offset, start, end, expected_codes):
+    initial = CodeDataset(codes, offset=offset)
     initial_codes = initial.codes.copy()
 
     reframed = initial.reframe(start, end)
 
-    assert expected_offset == reframed.offset
-    assert_array_equal(reframed.codes, expected_codes)
-    assert_array_equal(initial_codes, initial.codes)
-
-
-@pytest.mark.parametrize(
-    "start, end, expected",
-    [
-        (978_000_000_000, 978_000_000_000, ([0, 1], 978_000_000_000)),
-        (978_000_000_001, 978_000_000_002, ([2], 978_000_000_001)),
-    ],
-)
-def test_reframe_when_from_gap(codes_from_gap, start, end, expected):
-    expected_codes, expected_offset = expected
-
-    initial = CodeDataset(codes_from_gap)
-    initial_codes = initial.codes.copy()
-
-    reframed = initial.reframe(start, end)
-
-    assert expected_offset == reframed.offset
+    assert reframed.offset == start
     assert_array_equal(reframed.codes, expected_codes)
     assert_array_equal(initial_codes, initial.codes)
 
@@ -228,6 +318,34 @@ def test_reframe_with_slicing(codes_from_streak):
     expected = CodeDataset([2], 978_000_000_001)
     assert sliced.codes == expected.codes
     assert sliced.offset == expected.offset
+
+
+@pytest.mark.parametrize(
+    "start, end, expected_codes, expected_offset",
+    [
+        pytest.param(
+            None,
+            978_000_000_004,
+            [3, 2],
+            978_000_000_000,
+            id="default-start",
+        ),
+        pytest.param(
+            978_000_000_002,
+            None,
+            [1, 2, 1],
+            978_000_000_002,
+            id="default-end",
+        ),
+    ],
+)
+def test_reframe_default_bounds(start, end, expected_codes, expected_offset):
+    dataset = CodeDataset([3, 2, 1], offset=978_000_000_000)
+
+    reframed = dataset.reframe(start, end)
+
+    assert reframed.offset == expected_offset
+    assert_array_equal(reframed.codes, expected_codes)
 
 
 @pytest.mark.parametrize("codes, expected", packed_and_unpacked_codes)

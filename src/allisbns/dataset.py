@@ -217,9 +217,10 @@ class CodeDataset:
         return len(self.codes) % 2 == 0
 
     def reframe(self, start_isbn: ISBN12 | None, end_isbn: ISBN12 | None) -> Self:
-        """Reframes the dataset to a new bounds.
+        """Reframes the dataset to new bounds.
 
-        Framing could crop or expand the existing bounds.
+        Framing can crop or expand the existing bounds. If a new bound
+        extends outside the original one, the expanded region is left as a gap.
 
         Arguments:
             start_isbn: An ISBN to crop the dataset from. When `None`, the start
@@ -255,17 +256,28 @@ class CodeDataset:
         See Also:
             :meth:`__getitem__`: Reframe a dataset using slicing.
         """
-        new_start_isbn = start_isbn or self.bounds.start
-        new_end_isbn = end_isbn or self.bounds.end
+        new_start_isbn = self.bounds.start if start_isbn is None else start_isbn
+        new_end_isbn = self.bounds.end if end_isbn is None else end_isbn
 
         if new_start_isbn > new_end_isbn:
             raise ValueError(
                 f"start is ahead of end: {new_start_isbn} > {new_end_isbn}"
             )
 
-        # Check if start and end are outside bounds on one side
+        # Check if the range is outside bounds or entirely within an initial gap
         new_total_length = new_end_isbn - new_start_isbn + 1
-        if new_start_isbn >= self.bounds.end or new_end_isbn <= self.bounds.start:
+        outside_bounds = (
+            new_start_isbn > self.bounds.end or new_end_isbn < self.bounds.start
+        )
+        initial_gap_only = (
+            new_start_isbn < self.offset
+            and self.codes[0] == 0
+            and (
+                len(self.codes) <= 2
+                or new_end_isbn <= self.offset + int(self.codes[1]) - 1
+            )
+        )
+        if outside_bounds or initial_gap_only:
             return self.__class__([0, new_total_length], offset=new_start_isbn)
 
         result_parts = []
@@ -277,7 +289,7 @@ class CodeDataset:
             gap_length = self.offset - new_start_isbn
             slice_start = 0
             if self.codes[0] == 0:
-                gap_length += self.codes[1]
+                gap_length += int(self.codes[1])
                 slice_start = 2
                 index_shift = 2
             result_parts.append([0, gap_length])
