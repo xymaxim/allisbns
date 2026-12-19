@@ -3,6 +3,13 @@
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with
 the `MAJOR.MINOR.PATCH` scheme.
 
+## v0.2.1 - 2026-12-19
+
+- Optimize `CodeDataset.reframe()` by copying only the overlapping slice of
+  codes instead of the whole array
+- Fix `CodeDataset.reframe()` bounds handling at inclusive bounds and within
+  initial gaps
+
 ## v0.2.0 - 2026-10-11
 
 - Use [`prettyisbns`](https://github.com/xymaxim/prettyisbns) to work with ISBNs
